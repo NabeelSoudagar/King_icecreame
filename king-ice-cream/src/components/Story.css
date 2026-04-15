@@ -1,0 +1,320 @@
+.story {
+  background: var(--gradient-deep);
+  position: relative;
+  overflow: hidden;
+}
+
+.story::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: -200px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(92, 142, 158, 0.07), transparent 70%);
+  pointer-events: none;
+}
+
+.story::after {
+  content: '';
+  position: absolute;
+  bottom: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(217, 160, 102, 0.06), transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Header ──────────────────────────────────────────── */
+.story__header {
+  text-align: center;
+  margin-bottom: 100px;
+}
+
+.story__heading {
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  margin-bottom: 20px;
+  color: var(--color-cream);
+}
+
+.story__subheading {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  max-width: 480px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+
+/* ── Steps Layout ────────────────────────────────────── */
+.story__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
+
+.story__step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.story__step--reverse {
+  direction: rtl;
+}
+
+.story__step--reverse > * {
+  direction: ltr;
+}
+
+/* ── Step Content ────────────────────────────────────── */
+.step__content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.step__number {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 800;
+  opacity: 0.18;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  user-select: none;
+  margin-bottom: -8px;
+}
+
+/* Icon + Label row */
+.step__label-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.step__icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.story__step:hover .step__icon-wrap {
+  transform: scale(1.08);
+}
+
+.step__label {
+  margin: 0;
+  letter-spacing: 0.12em;
+}
+
+.step__title {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  color: var(--color-cream);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.step__desc {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  font-weight: 300;
+  max-width: 420px;
+}
+
+/* Stats row */
+.step__stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 8px;
+}
+
+.step__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.step__stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.step__stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+}
+
+/* ── Step Visual (Photography) ───────────────────────── */
+.step__visual {
+  position: relative;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visual__orb {
+  position: absolute;
+  inset: -60px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+/* Tall, portrait photography card */
+.visual__photo-card {
+  position: relative;
+  width: 320px;
+  height: 400px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.story__step:hover .visual__photo-card {
+  transform: translateY(-8px);
+}
+
+.visual__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.story__step:hover .visual__photo {
+  transform: scale(1.05);
+}
+
+/* Gradient overlay on photo */
+.visual__photo-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Floating label tag */
+.visual__tag {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(7, 21, 41, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+}
+
+/* Step number badge on photo */
+.visual__step-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 960px) {
+  .story__step {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .story__step--reverse {
+    direction: ltr;
+  }
+
+  .step__visual {
+    height: 320px;
+  }
+
+  .visual__photo-card {
+    width: 100%;
+    max-width: 420px;
+    height: 300px;
+    margin: 0 auto;
+  }
+
+  .story__steps {
+    gap: 80px;
+  }
+
+  .story__header {
+    margin-bottom: 64px;
+  }
+
+  .step__number {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .step__title {
+    font-size: 1.6rem;
+  }
+
+  .step__desc {
+    font-size: 0.92rem;
+  }
+
+  .step__stats {
+    gap: 20px;
+  }
+
+  .step__number {
+    font-size: 3.2rem;
+  }
+
+  .visual__photo-card {
+    height: 240px;
+  }
+
+  .step__visual {
+    height: 260px;
+  }
+
+  .story__steps {
+    gap: 60px;
+  }
+
+  .story__header {
+    margin-bottom: 48px;
+  }
+}
