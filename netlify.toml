@@ -1,0 +1,4 @@
+[build]
+  base = "king-ice-cream"
+  command = "npm run build"
+  publish = "king-ice-cream/dist"
